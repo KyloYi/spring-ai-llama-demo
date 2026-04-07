@@ -1,0 +1,13 @@
+server:
+  port: 8080
+
+# Spring AI 1.1.4 版本 【正确】Ollama 配置
+spring:
+  ai:
+    ollama:
+      base-url: http://localhost:11434  # Ollama默认地址
+      chat:
+        model: llama2:7b-chat  # 这里写你本地ollama list里的模型名！
+        options:
+          temperature: 0.5
+          max-tokens: 1024
