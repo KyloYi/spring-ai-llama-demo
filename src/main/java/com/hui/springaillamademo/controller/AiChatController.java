@@ -1,9 +1,11 @@
 package com.hui.springaillamademo.controller;
 
-import com.hui.springaillamademo.dto.AiChatRequest;
-import com.hui.springaillamademo.dto.AiChatResponse;
+import com.hui.springaillamademo.dto.AiChatRequestDTO;
+import com.hui.springaillamademo.dto.AiChatResponseDTO;
 import com.hui.springaillamademo.service.AiChatService;
+import jakarta.annotation.Resource;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -26,9 +28,9 @@ public class AiChatController {
      */
 
     @GetMapping("/chat")
-    public AiChatResponse chat(@RequestParam String prompt){
+    public AiChatResponseDTO chat(@RequestParam String prompt){
         //封装请求DTO
-        AiChatRequest request = new AiChatRequest();
+        AiChatRequestDTO request = new AiChatRequestDTO();
         request.setPrompt(prompt);
         //调用Service，返回响应
         return aiChatService.chat(request);

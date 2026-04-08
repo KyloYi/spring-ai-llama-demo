@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class AiChatResponse {
+public class AiChatResponseDTO {
+    //模型回答内容
     private String answer;
 }
